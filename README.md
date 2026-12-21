@@ -1,52 +1,55 @@
 # omarchy-tweaks
 
-Atalhos e scripts pequenos pro [Omarchy](https://omarchy.org/) que não
-mereciam um repositório cada.
+**English** · [Português](README.pt-BR.md)
 
-## Instalação
+Small shortcuts and scripts for [Omarchy](https://omarchy.org/) that didn't
+deserve a repository each.
+
+## Install
 
 ```
 git clone https://github.com/LoganMerazzi/omarchy-tweaks ~/Projects/omarchy-tweaks
 ~/Projects/omarchy-tweaks/install.sh
 ```
 
-O `install.sh` liga os scripts de `bin/` em `~/.local/bin` e acrescenta uma
-linha no `~/.config/hypr/bindings.lua` que carrega `hypr/bindings.lua` daqui
-(faz backup antes). Pode rodar de novo sem duplicar. Para desfazer:
+`install.sh` symlinks the scripts in `bin/` into `~/.local/bin` and appends one
+line to `~/.config/hypr/bindings.lua` that loads `hypr/bindings.lua` from this
+repo (backing the file up first). Running it again changes nothing. To undo:
 `./install.sh --uninstall`.
 
-## O que vem
+## What's inside
 
-### Super + Ctrl + G: ir pro jogo
+### Super + Ctrl + G: jump to the game
 
-Trocou de workspace com um jogo aberto e perdeu ele de vista? `Super + Ctrl + G`
-vai direto pro jogo, em qualquer workspace, e coloca ele por cima da Steam.
-Sem jogo aberto, vai pra janela da Steam; com a Steam fechada, abre ela.
+Switched workspaces with a game open and lost track of it? `Super + Ctrl + G`
+jumps straight to the game, on whatever workspace it is, and raises it above
+Steam. With no game open it goes to the Steam window; with Steam closed, it
+starts Steam.
 
-Funciona com qualquer janela que o Omarchy marca com a tag `game` (jogos via
-Proton, jogos nativos da Steam, RetroArch, Minecraft…).
+It works with any window Omarchy tags as `game` (Proton games, native Steam
+games, RetroArch, Minecraft…).
 
-### `instrument-audio`: microfone de instrumento só durante o jogo
+### `instrument-audio`: instrument input only while the game runs
 
-Jogos de guitarra como o Rocksmith+ escutam o microfone padrão. Este wrapper
-troca o microfone padrão pra entrada de instrumento da sua interface de áudio
-enquanto o jogo roda, e volta pro anterior quando você fecha.
+Guitar games like Rocksmith+ listen to the default microphone. This wrapper
+switches the default microphone to your audio interface's instrument input
+while the game runs, and switches back to the previous one when you quit.
 
-Descubra o nome da entrada com `pactl list short sources` e coloque nas
-opções de inicialização do jogo na Steam (Propriedades → Geral):
+Find the input's name with `pactl list short sources` and put it in the game's
+launch options in Steam (Properties → General):
 
 ```
 INSTRUMENT_SOURCE='Scarlett_Solo.*Mic2' instrument-audio %command%
 ```
 
-`INSTRUMENT_SOURCE` é uma regex. Se a entrada não for encontrada, o jogo abre
-normalmente com o microfone atual e aparece uma notificação.
+`INSTRUMENT_SOURCE` is a regex. If no input matches, the game starts normally
+with the current microphone and a notification says so.
 
-## Veja também
+## See also
 
-- [omarchy-vitrola](https://github.com/LoganMerazzi/omarchy-vitrola): toca-discos do Spotify (`Super + Shift + M`)
-- [omarchy-tarefas](https://github.com/LoganMerazzi/omarchy-tarefas): lista de pendências na barra (`Ctrl + Alt + T`)
+- [omarchy-vitrola](https://github.com/LoganMerazzi/omarchy-vitrola): Spotify record player (`Super + Shift + M`)
+- [omarchy-tarefas](https://github.com/LoganMerazzi/omarchy-tarefas): to-do list in the bar (`Ctrl + Alt + T`)
 
-## Licença
+## License
 
 MIT

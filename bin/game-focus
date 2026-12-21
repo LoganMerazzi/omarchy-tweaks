@@ -1,6 +1,6 @@
 #!/bin/bash
-# Vai pro jogo aberto (qualquer janela com a tag "game" do Omarchy), em
-# qualquer workspace. Sem jogo, vai pra Steam; com a Steam fechada, abre ela.
+# Focus the open game (any window Omarchy tags "game"), on any workspace.
+# With no game open, focus Steam; with Steam closed, start it.
 
 clients=$(hyprctl clients -j)
 

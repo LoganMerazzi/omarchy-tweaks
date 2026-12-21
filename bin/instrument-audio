@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Roda um comando (normalmente um jogo da Steam) com a entrada de instrumento
-# da interface de áudio como microfone padrão, e volta pro microfone anterior
-# quando o comando termina.
+# Run a command (usually a Steam game) with the audio interface's instrument
+# input as the default microphone, and restore the previous microphone when
+# the command exits.
 #
-# INSTRUMENT_SOURCE: regex que casa com o nome da entrada em
+# INSTRUMENT_SOURCE: regex matching the input's name in
 #   pactl list short sources
-# Ex. nas opções de inicialização da Steam (Rocksmith+ com Scarlett Solo):
+# E.g. in Steam's launch options (Rocksmith+ with a Scarlett Solo):
 #   INSTRUMENT_SOURCE='Scarlett_Solo.*Mic2' instrument-audio %command%
 
 if (($# == 0)); then
-  echo "Uso: INSTRUMENT_SOURCE=<regex> instrument-audio <comando> [args...]" >&2
+  echo "Usage: INSTRUMENT_SOURCE=<regex> instrument-audio <command> [args...]" >&2
   exit 1
 fi
 
@@ -27,7 +27,7 @@ if [[ -n $source ]]; then
   pactl set-default-source "$source"
   trap restore EXIT
 else
-  notify-send "instrument-audio" "Entrada '${INSTRUMENT_SOURCE:-<não definida>}' não encontrada — usando o microfone padrão atual." 2>/dev/null
+  notify-send "instrument-audio" "Input '${INSTRUMENT_SOURCE:-<not set>}' not found — using the current default microphone." 2>/dev/null
 fi
 
 "$@"

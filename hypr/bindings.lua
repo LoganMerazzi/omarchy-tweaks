@@ -1,7 +1,7 @@
--- omarchy-tweaks: atalhos. Carregado pelo ~/.config/hypr/bindings.lua
--- (o install.sh adiciona a linha do dofile).
+-- omarchy-tweaks: keybindings. Loaded from ~/.config/hypr/bindings.lua
+-- (install.sh adds the dofile line).
 
 local bin = os.getenv("HOME") .. "/.local/bin/"
 
--- Super+Ctrl+G: vai pro jogo aberto; senão pra Steam (abrindo se preciso).
-o.bind("SUPER + CTRL + G", "Ir pro jogo / Steam", bin .. "game-focus")
+-- Super+Ctrl+G: focus the open game; else Steam (starting it if needed).
+o.bind("SUPER + CTRL + G", "Go to game / Steam", bin .. "game-focus")
