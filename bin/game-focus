@@ -1,0 +1,15 @@
+#!/bin/bash
+# Vai pro jogo aberto (qualquer janela com a tag "game" do Omarchy), em
+# qualquer workspace. Sem jogo, vai pra Steam; com a Steam fechada, abre ela.
+
+clients=$(hyprctl clients -j)
+
+addr=$(jq -r '[.[] | select(any(.tags[]?; test("^game\\*?$")))] | sort_by(.focusHistoryID) | .[0].address // empty' <<<"$clients")
+[[ -z $addr ]] && addr=$(jq -r '[.[] | select(.class == "steam")] | sort_by((.title != "Steam"), .focusHistoryID) | .[0].address // empty' <<<"$clients")
+
+if [[ -n $addr ]]; then
+  hyprctl dispatch "hl.dsp.focus({ window = \"address:$addr\" })" >/dev/null 2>&1 || hyprctl dispatch focuswindow "address:$addr"
+  hyprctl dispatch "hl.dsp.window.bring_to_top()" >/dev/null 2>&1
+else
+  exec setsid uwsm-app -- steam
+fi
